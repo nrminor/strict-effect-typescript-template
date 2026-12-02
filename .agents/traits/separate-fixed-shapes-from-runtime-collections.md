@@ -67,6 +67,8 @@ const makeComparison = Effect.fnUntraced(function* (
 
 Here Comparison is a fixed Schema.Struct with left and right TaxonName fields; MissingTaxon is a schema-tagged error carrying the missing id. The caller accesses comparison.left and comparison.right by name. For batch responses, validate each answer, store answers by runtime ID in a HashMap, and compare IDs with HashSets. A boundary is not blanket permission for Object.fromEntries or Struct.assign.
 
+Direct field assignment into `{}` requires generated or validated keys that exclude inherited-setter keys such as `__proto__`. This precondition applies to both question IDs and probability labels below. Arbitrary-key contracts require the explicit boundary design decision described above; do not silently discard or reject keys allowed by that contract.
+
 For an external provider contract requiring keyed objects, construct the required representation explicitly. Here answersById is a HashMap of question IDs to ProviderAnswer values. HashMap.forEach supplies each value and its key directly; the callback assigns the corresponding field without introducing tuple entries or an intermediate collection:
 
 ```ts
