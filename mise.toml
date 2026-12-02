@@ -1,0 +1,42 @@
+[tools]
+node = "24.22.0"
+pnpm = "12.14.0"
+
+# Reference source only; package dependencies are managed separately by pnpm.
+[bootstrap.repos]
+".agents/repos/discern" = { url = "https://github.com/doeixd/discern.git", ref = "main" }
+# Match the Effect package version in package.json.
+".agents/repos/effect" = { url = "https://github.com/Effect-TS/effect.git", ref = "effect@4.1.5" }
+
+[tasks]
+bootstrap = { description = "Install locked package dependencies", run = "pnpm install --frozen-lockfile" }
+check = { description = "Run offline checks, then review changed files with Traits", run = [
+  "mise run check:offline",
+  "mise run review:traits",
+] }
+"check:offline" = { description = "Run repository checks and build without model credentials", run = "pnpm run check" }
+"check:fast" = { description = "Run lint, TypeScript, and Effect feedback between edits", run = "pnpm run check:fast" }
+"review:traits" = { description = "Review changed source and tests with Traits (sends selected files to Cloudflare)", run = "pnpm exec varlock run --path tools/traits/ --inject vars --filter CLOUDFLARE_ACCOUNT_ID,CLOUDFLARE_API_TOKEN -- node tools/traits/cli.ts" }
+"review:credentials:account" = { description = "Store the Clef account ID in macOS Keychain using a prompt", run = "pnpm exec varlock keychain set CLOUDFLARE_ACCOUNT_ID --project strict-effect-typescript-template --profile local", interactive = true }
+"review:credentials:token" = { description = "Store the Clef token in macOS Keychain using a masked prompt", run = "pnpm exec varlock keychain set CLOUDFLARE_API_TOKEN --project strict-effect-typescript-template --profile local", interactive = true }
+"review:credentials:check" = { description = "Validate Clef credentials locally without inference", run = "pnpm exec varlock load --path tools/traits/ --agent" }
+"traits:credentials:key" = { description = "Store the Traits OpenAI key in macOS Keychain using a masked prompt", run = "pnpm exec varlock keychain set OPENAI_API_KEY --project strict-effect-typescript-template --profile local", interactive = true }
+"traits:credentials:check" = { description = "Validate the Traits OpenAI and Clef credentials locally without inference", run = [
+  "pnpm exec varlock load --agent",
+  "mise run review:credentials:check",
+] }
+"traits:mcp" = { description = "Serve Traits using Clef and OpenAI", run = "pnpm exec varlock run --path tools/traits/ --inject vars --filter CLOUDFLARE_ACCOUNT_ID,CLOUDFLARE_API_TOKEN -- pnpm exec varlock run --inject vars --filter OPENAI_API_KEY -- pnpm exec traits" }
+"traits:connect" = { description = "Connect Traits to this repository in the running OpenCode service without writing a config file", run = '''
+location=$(node -p 'encodeURIComponent(process.cwd())')
+opencode api put "/api/experimental/mcp/traits?location%5Bdirectory%5D=$location" \
+  --data '{"config":{"type":"local","command":["mise","run","--raw","--quiet","traits:mcp"]}}'
+''' }
+build = { description = "Build the application TypeScript", run = "pnpm run build" }
+fmt = { description = "Format project files", run = "pnpm run fmt" }
+"fmt:check" = { description = "Check project formatting", run = "pnpm run fmt:check" }
+lint = { description = "Run type-aware Oxlint", run = "pnpm run lint" }
+typecheck = { description = "Check TypeScript and Effect diagnostics", run = "pnpm run typecheck" }
+test = { description = "Run tests", run = "pnpm run test" }
+"test:lint-rules" = { description = "Test the local Oxlint rules", run = "pnpm run test:lint-rules" }
+"test:watch" = { description = "Run tests in watch mode", run = "pnpm run test:watch", interactive = true }
+knip = { description = "Check unused code and dependencies", run = "pnpm run knip" }
