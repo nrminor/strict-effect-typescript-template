@@ -163,32 +163,32 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@effect/platform-node@^4.1.2': 4.1.5
-  '@effect/sql-libsql@^4.1.2': 4.1.5
+  '@effect/platform-node@^4.1.2': 4.2.1
+  '@effect/sql-libsql@^4.1.2': 4.2.1
 
 importers:
 
   .:
     dependencies:
       effect:
-        specifier: 4.1.5
-        version: 4.1.5
+        specifier: 4.2.1
+        version: 4.2.1
     devDependencies:
       '@effect/ai-cloudflare':
-        specifier: 4.1.5
-        version: 4.1.5(effect@4.1.5)
+        specifier: 4.2.1
+        version: 4.2.1(effect@4.2.1)
       '@effect/ai-openai':
-        specifier: 4.1.5
-        version: 4.1.5(effect@4.1.5)
+        specifier: 4.2.1
+        version: 4.2.1(effect@4.2.1)
       '@effect/platform-node':
-        specifier: 4.1.5
-        version: 4.1.5(effect@4.1.5)(redis@6.4.0)
+        specifier: 4.2.1
+        version: 4.2.1(effect@4.2.1)(redis@6.4.0)
       '@effect/tsgo':
         specifier: 0.67.5
         version: 0.67.5
       '@effect/vitest':
-        specifier: 4.1.5
-        version: 4.1.5(effect@4.1.5)(vitest@5.0.5(@types/node@24.19.0)(vite@8.4.0(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.1)))
+        specifier: 4.2.1
+        version: 4.2.1(effect@4.2.1)(vitest@5.0.5(@types/node@24.19.0)(vite@8.4.0(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.1)))
       '@interfere/landmines':
         specifier: 0.1.1
         version: 0.1.1(oxlint@1.89.0)
@@ -209,13 +209,13 @@ importers:
         version: 1.89.0
       traits:
         specifier: 0.5.16
-        version: 0.5.16(@effect/platform-node@4.1.5(effect@4.1.5)(redis@6.4.0))(@libsql/client@0.18.0)(effect@4.1.5)(zod@4.6.7)
+        version: 0.5.16(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@libsql/client@0.18.0)(effect@4.2.1)(zod@4.6.7)
       typescript:
         specifier: 7.0.2
         version: 7.0.2
       varlock:
-        specifier: 1.23.0
-        version: 1.23.0
+        specifier: 1.26.0
+        version: 1.26.0
       vitest:
         specifier: 5.0.5
         version: 5.0.5(@types/node@24.19.0)(vite@8.4.0(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.1))
@@ -242,33 +242,33 @@ packages:
   '@drizzle-team/brocli@0.12.1':
     resolution: {integrity: sha512-yHwomvolVafvUXhy5TdiJVkuNCxXn+bKOs2aWiWEQh/5YaV97Oa/abJz3dmx7lxgIUsUlS1Jl4mEfvJPo3YsVw==}
 
-  '@effect/ai-cloudflare@4.1.5':
-    resolution: {integrity: sha512-KCf/X6RuLvG5d40GL0yvCTVhhvZrjKHW5JPChElGFm/YvQZ0ZSkusKAqR67Ygv0ynnzFw/yV/mYkt2XB50lwEA==}
+  '@effect/ai-cloudflare@4.2.1':
+    resolution: {integrity: sha512-D4WTkO9wxzibEiNvRvEQtUqI5Z0SjXjYxD7fmEcsPVtIVO+QWvxCcNqTmF9sgD7+ZF3x0WjuIJhSYYQiS5WjNg==}
     peerDependencies:
-      effect: ^4.1.5
+      effect: ^4.2.1
 
-  '@effect/ai-openai@4.1.5':
-    resolution: {integrity: sha512-JucWxv+12K5cV71oMaU0XT97HJLQC4xSbZwT1BEWsT6AX6y2t9jL3LuzNUhczffypifs4RUUtpx9sIzjiAhYbw==}
+  '@effect/ai-openai@4.2.1':
+    resolution: {integrity: sha512-+BIQrddpazg6lvS96MJ8jVYq832vHi3hVriRQQmXyi2IHFkkVQBl7aHe7avYFOke06YNDqglqCa9JvIDnBUnVA==}
     peerDependencies:
-      effect: ^4.1.5
+      effect: ^4.2.1
 
-  '@effect/platform-node-shared@4.1.5':
-    resolution: {integrity: sha512-JzlrYe4uKaBFTWihBRXo2pDjkUVB39kQpKdGfXdbp7Co5sKT8hbcjOmdB5pg/WOYESdGTddd3fxD4lwlZELbZQ==}
+  '@effect/platform-node-shared@4.2.1':
+    resolution: {integrity: sha512-c2dtjIuXQZ9O5NfizsFnV5ecIDGx/AekcS8dMXT1WVAf+hreBypVyYnpWYjkKqCxaJUqBfFkByJWsm8yruzsMQ==}
     engines: {node: '>=22.19.0'}
     peerDependencies:
-      effect: ^4.1.5
+      effect: ^4.2.1
 
-  '@effect/platform-node@4.1.5':
-    resolution: {integrity: sha512-tFnRvxF9EKc3oU17sDHj1JeLP+TL/IkaOEl3IUk2EjgMS0x7AWs0ioUXjdNKLb3Z1LdjVfMf/DxsNh9PW5FFAg==}
+  '@effect/platform-node@4.2.1':
+    resolution: {integrity: sha512-CnhbuIoM8oxEzgsRznv7cCyaQtN8XBMoDuUtd7z/V759GlJOBZccu6L84Su5LQb+i1ywoZQ+K2laF8ZX9v7rHQ==}
     engines: {node: '>=22.19.0'}
     peerDependencies:
-      effect: ^4.1.5
+      effect: ^4.2.1
       redis: '>=5.1.0 <7.0.0'
 
-  '@effect/sql-libsql@4.1.5':
-    resolution: {integrity: sha512-aImqE/iGOF626D2E4nTI9zSkfg6Er0UbUPgAyz3sKZqBEYrc4RsO69ai1eHlAYaj5I7kCF3XWdsR2nYR2+MOCQ==}
+  '@effect/sql-libsql@4.2.1':
+    resolution: {integrity: sha512-560EYFQd0AVfmcrNqp3m4MZ1lPIirCmosgtPcN5dXw2H4QXtPR7G6bHSzKCdoeiu3r8MJ2E9/fyyRIZHG0z2wg==}
     peerDependencies:
-      effect: ^4.1.5
+      effect: ^4.2.1
 
   '@effect/tsgo-darwin-arm64@0.67.5':
     resolution: {integrity: sha512-wCtc/UafbsiWDZlDboVqW6qZI4PdlJzWnK1M29KgJVrey0E6yvGA9YV0ak+38cVqcAaXm1azL9qgI0IKwgNk8A==}
@@ -309,10 +309,10 @@ packages:
     resolution: {integrity: sha512-uL3mf3Q6F3aFOZK/qLb3eHUcztmgTIbabk0enTiA3t8nZm5EygE3eYT4+XQCp+aWCEzYcc2C3b6sljlsFGzTHg==}
     hasBin: true
 
-  '@effect/vitest@4.1.5':
-    resolution: {integrity: sha512-18u1013wkJtSelk1ZYLc/5aUnluTQyDfi2hAemkJW1GQ9qXw4mtPSiSf0AXZPhesmGCvG1Dk2C4JYD2sz+R72w==}
+  '@effect/vitest@4.2.1':
+    resolution: {integrity: sha512-7F/u/v1xbegPssiyTjGUzpFe2U0V/+jJ4I0KgPPjdc4HNHb35fDPJBWd57Ok8GdT2EDF9n8DIa6EHMcFCCFQfg==}
     peerDependencies:
-      effect: ^4.1.5
+      effect: ^4.2.1
       vitest: '>=5.0.0 <6.0.0'
 
   '@emnapi/core@1.11.2':
@@ -1328,22 +1328,22 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@varlock/native-helper-darwin@1.23.0':
-    resolution: {integrity: sha512-BdDfoQvsfDOiMMneU8NjIsPA0d6vfkSXl9F1qHtiL0Cht1Qn5u4EWKhK5atDF4iYDwI/IXjaWVZ9xIKqQb1XOA==}
+  '@varlock/native-helper-darwin@1.24.1':
+    resolution: {integrity: sha512-0Xuil7/3Zbv8ZoC0QsUIbQY0oO5LqBggAqq+6ElC9rzQT0yevpTCxhoQYkCRiFlOvaWBegu99wBYTOc4kyDf+Q==}
     os: [darwin]
 
-  '@varlock/native-helper-linux-arm64@1.23.0':
-    resolution: {integrity: sha512-+9bDk8ql64DLA8mPejpbDP7kezk43E+RZK6/tsfQenj/LeW0pziP7XwsJZ8WhLVkrRDyZ6DJfKTjxB06vxu0jg==}
+  '@varlock/native-helper-linux-arm64@1.24.0':
+    resolution: {integrity: sha512-o2cMTiRtFNMNijxQxb8I7L6aQnEOTxB4QKYIZKAqbjoUCAFhStCwl1n2hj1J/rvCegSSaJT040T7r4culNZEqg==}
     cpu: [arm64]
     os: [linux]
 
-  '@varlock/native-helper-linux-x64@1.23.0':
-    resolution: {integrity: sha512-gIWpGcXfHgo5Pci2aMRUxPN73QvkR0iwEOpBkdA+WINAl428cszkj5lt1fetjL889V29U4+S41XvC4Vk7u2ujQ==}
+  '@varlock/native-helper-linux-x64@1.24.0':
+    resolution: {integrity: sha512-gToIgVYiYBf5rEdgM2nUV+r/5pPdQWZu6/GW4uZQqYQ0ApRL3ZTPXF2D9FWnDXDhI5CyXnckxokzP5azcSRDBA==}
     cpu: [x64]
     os: [linux]
 
-  '@varlock/native-helper-win32-x64@1.23.0':
-    resolution: {integrity: sha512-X55fq6Q6Fj3DHwEz1R87WiMEhG6vOCqwZp5D/gy/vqPmmC0ujOWxUItkK32jhn4BspXu5vHtv3j25GfL4/toGQ==}
+  '@varlock/native-helper-win32-x64@1.24.0':
+    resolution: {integrity: sha512-qudkH54KfX8dBmsQyAlC8BYlPwrxF0Drg6q4MHHVC7l7taTClYNqf6M6xRdIoNynyPDKTTPNjpOvoHwvRanEpg==}
     os: [win32, linux]
 
   '@vitest/mocker@5.0.5':
@@ -1386,7 +1386,7 @@ packages:
       '@aws-sdk/client-rds-data': '>=3'
       '@cloudflare/workers-types': '>=4'
       '@effect/sql-d1': '>=4.0.0-beta.105 || >=4.0.0'
-      '@effect/sql-libsql': 4.1.5
+      '@effect/sql-libsql': 4.2.1
       '@effect/sql-mysql2': '>=4.0.0-beta.105 || >=4.0.0'
       '@effect/sql-pg': '>=4.0.0-beta.105 || >=4.0.0'
       '@effect/sql-pglite': '>=4.0.0-beta.105 || >=4.0.0'
@@ -1529,8 +1529,8 @@ packages:
       zod:
         optional: true
 
-  effect@4.1.5:
-    resolution: {integrity: sha512-xyR20KhQI0vg2gD8ILUSQRTTESEYJ0JKdP+QD8J37xbwPTqXRxFM/l0+vUVD9fuSvoYruoTqyt33C4FZv1s4TQ==}
+  effect@4.2.1:
+    resolution: {integrity: sha512-8iAVVp7ERkoZ/UnvdLryTMv84qJZTdcBHDJgKuPWsfZNrIvcE+otuWtFeEXvobvCmJqoJ++V18Va7ZjNbF2+xw==}
 
   es-module-lexer@2.3.2:
     resolution: {integrity: sha512-poHGpORABojJJucnV9KbOavETW8lBVnphkW77ER5/BQ5Fz7oXSoCNek7IH3vR5nRjdsEz926ibFYX8KtLQmdyw==}
@@ -1784,7 +1784,7 @@ packages:
     resolution: {integrity: sha512-A+RAjsJlNPRtu/8q9nbznuwLVpHHyI2YxHK5GtLShUdm/4jEpGiaTx9ny3+sHdrzEr+vhX/d+kQGvaZm70rRNw==}
     hasBin: true
     peerDependencies:
-      '@effect/platform-node': 4.1.5
+      '@effect/platform-node': 4.2.1
       effect: ^4.1.2
 
   tslib@2.9.1:
@@ -1806,8 +1806,8 @@ packages:
     resolution: {integrity: sha512-MqM6wqORYo0jb1WFUwFKZTFWFz6VeBMPj9op5Hq+RvlrQjISQCyLEfx5+/iqOLWC/LL1HliJ5t0NP1BgYpXeVQ==}
     engines: {node: '>=22.19.0'}
 
-  varlock@1.23.0:
-    resolution: {integrity: sha512-eHJ6PxWJJqBq/+Ki2Uc9HNClpRS4JDLZ9YCL6vJ1f9eGSJxrUOPeDdVpmYcrmjms+RRtEVheiDvYHJJ1WrE3kg==}
+  varlock@1.26.0:
+    resolution: {integrity: sha512-7psnqkd8jA/t86LVwEkd6NJcO8XZbpValZwqC5NdM1Ue8q1z9UCHvPPFnq+OZN+5QqyVwsOFuhkTyAHB5EY/vQ==}
     engines: {bun: '>=1.3.3', node: '>=22.3.0'}
     hasBin: true
 
@@ -1944,37 +1944,37 @@ snapshots:
 
   '@drizzle-team/brocli@0.12.1': {}
 
-  '@effect/ai-cloudflare@4.1.5(effect@4.1.5)':
+  '@effect/ai-cloudflare@4.2.1(effect@4.2.1)':
     dependencies:
-      effect: 4.1.5
+      effect: 4.2.1
 
-  '@effect/ai-openai@4.1.5(effect@4.1.5)':
+  '@effect/ai-openai@4.2.1(effect@4.2.1)':
     dependencies:
-      effect: 4.1.5
+      effect: 4.2.1
 
-  '@effect/platform-node-shared@4.1.5(effect@4.1.5)':
+  '@effect/platform-node-shared@4.2.1(effect@4.2.1)':
     dependencies:
       '@types/ws': 8.18.2
-      effect: 4.1.5
+      effect: 4.2.1
       ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@effect/platform-node@4.1.5(effect@4.1.5)(redis@6.4.0)':
+  '@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0)':
     dependencies:
-      '@effect/platform-node-shared': 4.1.5(effect@4.1.5)
-      effect: 4.1.5
+      '@effect/platform-node-shared': 4.2.1(effect@4.2.1)
+      effect: 4.2.1
       redis: 6.4.0
       undici: 8.14.0
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@effect/sql-libsql@4.1.5(effect@4.1.5)':
+  '@effect/sql-libsql@4.2.1(effect@4.2.1)':
     dependencies:
       '@libsql/client': 0.18.0
-      effect: 4.1.5
+      effect: 4.2.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -2010,9 +2010,9 @@ snapshots:
       '@effect/tsgo-win32-arm64': 0.67.5
       '@effect/tsgo-win32-x64': 0.67.5
 
-  '@effect/vitest@4.1.5(effect@4.1.5)(vitest@5.0.5(@types/node@24.19.0)(vite@8.4.0(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.1)))':
+  '@effect/vitest@4.2.1(effect@4.2.1)(vitest@5.0.5(@types/node@24.19.0)(vite@8.4.0(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.1)))':
     dependencies:
-      effect: 4.1.5
+      effect: 4.2.1
       vitest: 5.0.5(@types/node@24.19.0)(vite@8.4.0(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.1))
 
   '@emnapi/core@1.11.2':
@@ -2590,16 +2590,16 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
-  '@varlock/native-helper-darwin@1.23.0':
+  '@varlock/native-helper-darwin@1.24.1':
     optional: true
 
-  '@varlock/native-helper-linux-arm64@1.23.0':
+  '@varlock/native-helper-linux-arm64@1.24.0':
     optional: true
 
-  '@varlock/native-helper-linux-x64@1.23.0':
+  '@varlock/native-helper-linux-x64@1.24.0':
     optional: true
 
-  '@varlock/native-helper-win32-x64@1.23.0':
+  '@varlock/native-helper-win32-x64@1.24.0':
     optional: true
 
   '@vitest/mocker@5.0.5(vite@8.4.0(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.1))':
@@ -2629,14 +2629,14 @@ snapshots:
       get-tsconfig: 4.14.3
       jiti: 2.7.0
 
-  drizzle-orm@1.0.0-rc.5-ab785fc(@effect/sql-libsql@4.1.5(effect@4.1.5))(@libsql/client@0.18.0)(effect@4.1.5)(zod@4.6.7):
+  drizzle-orm@1.0.0-rc.5-ab785fc(@effect/sql-libsql@4.2.1(effect@4.2.1))(@libsql/client@0.18.0)(effect@4.2.1)(zod@4.6.7):
     optionalDependencies:
-      '@effect/sql-libsql': 4.1.5(effect@4.1.5)
+      '@effect/sql-libsql': 4.2.1(effect@4.2.1)
       '@libsql/client': 0.18.0
-      effect: 4.1.5
+      effect: 4.2.1
       zod: 4.6.7
 
-  effect@4.1.5: {}
+  effect@4.2.1: {}
 
   es-module-lexer@2.3.2: {}
 
@@ -2951,13 +2951,13 @@ snapshots:
 
   tinypool@2.2.0: {}
 
-  traits@0.5.16(@effect/platform-node@4.1.5(effect@4.1.5)(redis@6.4.0))(@libsql/client@0.18.0)(effect@4.1.5)(zod@4.6.7):
+  traits@0.5.16(@effect/platform-node@4.2.1(effect@4.2.1)(redis@6.4.0))(@libsql/client@0.18.0)(effect@4.2.1)(zod@4.6.7):
     dependencies:
-      '@effect/platform-node': 4.1.5(effect@4.1.5)(redis@6.4.0)
-      '@effect/sql-libsql': 4.1.5(effect@4.1.5)
+      '@effect/platform-node': 4.2.1(effect@4.2.1)(redis@6.4.0)
+      '@effect/sql-libsql': 4.2.1(effect@4.2.1)
       drizzle-kit: 1.0.0-rc.5-ab785fc
-      drizzle-orm: 1.0.0-rc.5-ab785fc(@effect/sql-libsql@4.1.5(effect@4.1.5))(@libsql/client@0.18.0)(effect@4.1.5)(zod@4.6.7)
-      effect: 4.1.5
+      drizzle-orm: 1.0.0-rc.5-ab785fc(@effect/sql-libsql@4.2.1(effect@4.2.1))(@libsql/client@0.18.0)(effect@4.2.1)(zod@4.6.7)
+      effect: 4.2.1
       yaml: 2.9.1
     transitivePeerDependencies:
       - '@aws-sdk/client-rds-data'
@@ -3041,12 +3041,12 @@ snapshots:
 
   undici@8.14.0: {}
 
-  varlock@1.23.0:
+  varlock@1.26.0:
     optionalDependencies:
-      '@varlock/native-helper-darwin': 1.23.0
-      '@varlock/native-helper-linux-arm64': 1.23.0
-      '@varlock/native-helper-linux-x64': 1.23.0
-      '@varlock/native-helper-win32-x64': 1.23.0
+      '@varlock/native-helper-darwin': 1.24.1
+      '@varlock/native-helper-linux-arm64': 1.24.0
+      '@varlock/native-helper-linux-x64': 1.24.0
+      '@varlock/native-helper-win32-x64': 1.24.0
 
   vite@8.4.0(@types/node@24.19.0)(jiti@2.7.0)(yaml@2.9.1):
     dependencies:

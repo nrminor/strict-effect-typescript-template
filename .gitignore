@@ -3,6 +3,10 @@
 !/.gitignore
 !/mise.toml
 !/mise.lock
+!/.mise/
+!/.mise/tasks/
+!/.mise/tasks/**/
+!/.mise/tasks/**/*.sh
 !/package.json
 !/pnpm-lock.yaml
 !/pnpm-workspace.yaml

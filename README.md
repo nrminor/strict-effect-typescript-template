@@ -13,13 +13,30 @@ mise bootstrap --only repos,tools,task
 mise run check:offline
 ```
 
-Bootstrap installs pinned tools and dependencies and checks out the configured reference repositories. The offline check runs Oxlint, Effect and TypeScript diagnostics, Vitest, Knip, formatting checks, and the build without model credentials. `src/program.ts` and its tests show a small Effect program with schema validation.
+Bootstrap installs pinned tools and dependencies and checks out read-only Effect and Effect Traits references. The offline check runs Oxlint, Effect and TypeScript diagnostics, Vitest, Knip, formatting checks, ShellCheck, and the build without model credentials. Use `mise run fmt` to format project files and Bash tasks. `src/program.ts` and its tests show a small Effect program with schema validation.
 
 ## Traits review
 
-`mise run check` runs the offline checks first, then reviews changed source and tests using the configured Cloudflare decision model. This sends selected source text to Cloudflare. On macOS, set credentials with `mise run review:credentials:account` and `mise run review:credentials:token`, then validate them with `mise run review:credentials:check`.
+`mise run check` runs offline verification first, then `mise run review:traits` sends selected changed source, tests, and `tools/traits/` TypeScript to Cloudflare Clef. Use `mise run check:offline` instead if you do not want to send code or incur model charges.
 
-The same catalog is available through the Traits MCP server. For local OpenCode setup, configure the OpenAI key with `mise run traits:credentials:key`, then run `mise run traits:connect`. For other MCP clients, run `mise run traits:mcp` from the project root as the server command.
+Local review and Traits MCP share a single explicit Varlock proxy session. On macOS, set up the project’s Keychain entries once in a trusted checkout:
+
+```sh
+mise run review:credentials:account
+mise run review:credentials:token
+mise run traits:credentials:key
+```
+
+Run `mise run traits:proxy` in that checkout (the default jj workspace if using jj), approve access, and leave it running. In each consuming checkout, including the first, replace `SESSION_ID` with the printed ID:
+
+```sh
+mise set --file mise.local.toml TRAITS_PROXY_SESSION=SESSION_ID
+mise run review:traits
+```
+
+Use `mise run traits:connect` to connect OpenCode, or `mise run --raw --quiet traits:mcp` for another MCP client. Stop the proxy with Ctrl-C. Missing or stopped sessions fail rather than starting a new one. Update the untracked `mise.local.toml` and reconnect MCP after a restart.
+
+The proxy permits authorization-header substitution only on the configured account’s Clef POST and OpenAI’s Responses POST. Both clients can use both billable routes. Only attach trusted checkouts; a session ID does not isolate processes running as the same user.
 
 GitHub CI runs the offline checks without credentials. The separate **Traits review** workflow uses trusted base code to review pinned PR source. To enable model review in a generated repository, set the Actions variable `CLOUDFLARE_ACCOUNT_ID` and Actions secret `CLOUDFLARE_API_TOKEN`. These settings are not copied when using a template. Until they are configured, disable the Traits review workflow in GitHub Actions or expect its credential check to fail; offline CI still runs.
 

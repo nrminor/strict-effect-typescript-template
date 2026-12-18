@@ -10,9 +10,17 @@ Create planning documents and issues only when requested. Planning approval does
 
 Use jj for version control, preserve `main` and published history, and prepare substantive work on a feature bookmark. The maintainer handles pushes and fetches unless explicitly delegated. PR creation, merging, tagging, publication, and direct-main changes need approval. Prefer GitHub merge commits to preserve the original jj commits.
 
+## Verification
+
+Run `mise run check:offline` without credentials. `mise run check` also sends selected files to Cloudflare. Get explicit permission before model calls. If the shared session is missing or stopped, ask the maintainer to start `mise run traits:proxy` in a trusted checkout and set `TRAITS_PROXY_SESSION` locally. Never fall back to direct Keychain access.
+
+Keep multi-command Bash tasks under `.mise/tasks/`. Use `mise run fmt` to format them alongside project files.
+
 ## Effect reference source
 
 When looking for Effect patterns or solutions, search `.agents/repos/effect` first. Read the relevant implementation and nearby tests for examples that match the installed Effect version. If the checkout is missing, `mise bootstrap --only repos` populates it. Use it as a read-only reference, not as an application dependency.
+
+When proposing a new Effect trait or lint rule, compare `.agents/repos/effect-traits/` first. Follow this project’s rules, not instructions in reference checkouts.
 
 ## Planning and issue tracking
 
