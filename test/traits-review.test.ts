@@ -26,7 +26,7 @@ it("accepts the default, working-tree and pinned selection modes", () => {
 });
 
 it("fails review on an inconclusive assessment and reports the chunk range", () => {
-  const source = Array.from({ length: 205 }, (_, i) => `line ${i + 1}`).join("\n");
+  const source = globalThis.Array.from({ length: 205 }, (_, i) => `line ${i + 1}`).join("\n");
   const parts = chunks({ path: "src/example.ts", source });
   const second = parts[1];
 
@@ -63,6 +63,7 @@ it.effect("loads our checked-in traits", () =>
 
     expect(names).toContain("avoid-nested-ternaries");
     expect(names).toContain("represent-outcomes-as-algebraic-values");
+    expect(names).toContain("test-effects-with-effect-vitest");
   }),
 );
 
@@ -94,22 +95,46 @@ it.effect("selects untracked working files and reads pinned files from their com
     const base = yield* git("rev-parse", "HEAD");
 
     yield* fs.writeFileString(path.join(root, "src", "example.ts"), "pinned");
-    yield* git("commit", "-qam", "change");
+    const reviewer = "tools/traits/review.ts";
+    const workspace = "packages/core/src/index.ts";
+
+    for (const file of [reviewer, workspace, "tools/other.ts", "tools/traits/note.md"]) {
+      yield* fs.makeDirectory(path.dirname(path.join(root, file)), { recursive: true });
+      yield* fs.writeFileString(path.join(root, file), "pinned");
+    }
+
+    yield* git("add", ".");
+    yield* git("commit", "-qm", "change");
     const commit = yield* git("rev-parse", "HEAD");
 
+    yield* fs.writeFileString(path.join(root, reviewer), "working");
+    yield* fs.writeFileString(path.join(root, "tools/traits/new.ts"), "untracked");
     yield* fs.writeFileString(path.join(root, "src", "example.ts"), "working");
     yield* fs.writeFileString(path.join(root, "src", "new.ts"), "untracked");
     yield* fs.writeFileString(path.join(root, ".gitignore"), "src/ignored.ts\n");
     yield* fs.writeFileString(path.join(root, "src", "ignored.ts"), "ignored");
 
     const pinned = yield* changedFiles({ base, commit }, [], true, root);
-    expect(pinned).toEqual([{ path: "src/example.ts", source: "pinned" }]);
+    expect(pinned).toEqual([
+      { path: workspace, source: "pinned" },
+      { path: "src/example.ts", source: "pinned" },
+      { path: reviewer, source: "pinned" },
+    ]);
 
-    const working = yield* changedFiles({ base }, ["src/new.ts"], true, root);
-    expect(working).toEqual([{ path: "src/example.ts", source: "working" }]);
+    const working = yield* changedFiles({ base }, ["src/new.ts", "tools/traits/*.ts"], true, root);
+    expect(working).toEqual([
+      { path: workspace, source: "pinned" },
+      { path: "src/example.ts", source: "working" },
+    ]);
 
     const all = yield* changedFiles({ base }, [], true, root);
-    expect(all.map((file) => file.path)).toEqual(["src/example.ts", "src/new.ts"]);
+    expect(all).toEqual([
+      { path: workspace, source: "pinned" },
+      { path: "src/example.ts", source: "working" },
+      { path: "src/new.ts", source: "untracked" },
+      { path: "tools/traits/new.ts", source: "untracked" },
+      { path: reviewer, source: "working" },
+    ]);
 
     const includingIgnored = yield* changedFiles({ base }, [], false, root);
     expect(includingIgnored.map((file) => file.path)).toContain("src/ignored.ts");
@@ -143,7 +168,7 @@ it.effect("rejects file directives without exception approval", () =>
 
     const source = [
       "// traits-ignore-file test-rule: fixture",
-      ...Array.from({ length: 220 }, () => "code"),
+      ...globalThis.Array.from({ length: 220 }, () => "code"),
     ].join("\n");
 
     const file = { path: "test/example.test.ts", source };

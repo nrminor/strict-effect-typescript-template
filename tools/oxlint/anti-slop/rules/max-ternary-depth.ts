@@ -57,7 +57,7 @@ export const maxTernaryDepthRule = defineRule({
     },
     messages: {
       exceeded:
-        "This ternary has a depth of {{depth}}; the configured maximum is {{maxDepth}}. Use a lookup table, switch, or named decision function.",
+        "This ternary has a depth of {{depth}}; the configured maximum is {{maxDepth}}. Use Effect Match or a named decision function.",
     },
     schema: [
       {

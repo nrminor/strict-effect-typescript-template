@@ -1,9 +1,11 @@
 import { eslintCompatPlugin } from "@oxlint/plugins";
+import { keepEffectImportNamesRule } from "./effect/rules/keep-effect-import-names.ts";
 import { noManualTagComparisonRule } from "./effect/rules/no-manual-tag-comparison.ts";
 import { noManualTaggedConstructionRule } from "./effect/rules/no-manual-tagged-construction.ts";
 import { noManualTaggedTypeRule } from "./effect/rules/no-manual-tagged-type.ts";
 import { noOrDieInServiceConstructionRule } from "./effect/rules/no-ordie-in-service-construction.ts";
 import { noStaticEffectServiceForwardersRule } from "./effect/rules/no-static-effect-service-forwarders.ts";
+import { noSwitchRule } from "./effect/rules/no-switch.ts";
 import { noUnboundedRetryRule } from "./effect/rules/no-unbounded-retry.ts";
 import { preferEffectMatchRule } from "./effect/rules/prefer-effect-match.ts";
 import { requireCauseWhenNarrowingRule } from "./effect/rules/require-cause-when-narrowing.ts";
@@ -29,6 +31,7 @@ import { requireSafetyCommentForTypeAssertionRule } from "./rules/require-safety
 export default eslintCompatPlugin({
   meta: { name: "anti-slop" },
   rules: {
+    "keep-effect-import-names": keepEffectImportNamesRule,
     "max-ternary-depth": maxTernaryDepthRule,
     "no-array-filter-map": noArrayFilterMapRule,
     "no-chained-type-assertions": noChainedTypeAssertionsRule,
@@ -42,6 +45,7 @@ export default eslintCompatPlugin({
     "no-ordie-in-service-construction": noOrDieInServiceConstructionRule,
     "no-reduce-accumulator-copy": noReduceAccumulatorCopyRule,
     "no-static-effect-service-forwarders": noStaticEffectServiceForwardersRule,
+    "no-switch": noSwitchRule,
     "no-unbounded-retry": noUnboundedRetryRule,
     "no-unknown-returns": noUnknownReturnsRule,
     "no-unknown-type-aliases": noUnknownTypeAliasesRule,

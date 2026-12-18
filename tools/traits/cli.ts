@@ -40,13 +40,13 @@ const program = Effect.gen(function* () {
 
   const semaphore = yield* Semaphore.make(
     settings.decisionConcurrency === "unbounded"
-      ? Number.MAX_SAFE_INTEGER
+      ? globalThis.Number.MAX_SAFE_INTEGER
       : settings.decisionConcurrency,
   );
 
   const fileSemaphore = yield* Semaphore.make(
     settings.fileReadConcurrency === "unbounded"
-      ? Number.MAX_SAFE_INTEGER
+      ? globalThis.Number.MAX_SAFE_INTEGER
       : settings.fileReadConcurrency,
   );
 
@@ -82,7 +82,7 @@ const program = Effect.gen(function* () {
   return assessmentExitCode(results);
 }).pipe(
   Effect.catch((error) =>
-    Console.error(`Traits review failed: ${String(error)}`).pipe(Effect.as(2)),
+    Console.error(`Traits review failed: ${globalThis.String(error)}`).pipe(Effect.as(2)),
   ),
 );
 

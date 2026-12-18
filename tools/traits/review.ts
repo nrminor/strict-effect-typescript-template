@@ -47,6 +47,9 @@ export const repositoryRoot = (directory: string) =>
     catch: (cause) => new ReviewInputError({ message: "Could not find repository root.", cause }),
   });
 
+const typescriptPath =
+  /^(?:tools\/traits|(?:(?:apps|packages)\/[^/]+\/)?(?:src|test))\/.*\.[cm]?tsx?$/;
+
 export const changedFiles = (
   input: Target,
   excludes: ReadonlyArray<string>,
@@ -90,7 +93,7 @@ export const changedFiles = (
       return [...paths]
         .sort((a, b) => a.localeCompare(b))
         .flatMap((path) => {
-          if (!/^(?:src|test|apps\/[^/]+\/(?:src|test))\/.*\.[cm]?tsx?$/.test(path)) return [];
+          if (!typescriptPath.test(path)) return [];
           const absolute = resolve(root, path);
 
           if (
@@ -180,7 +183,7 @@ export const loadTraits = (root: string) =>
 export const chunks = (file: ReviewFile) => {
   const lines = file.source.split("\n");
 
-  return Array.from({ length: Math.ceil(lines.length / 200) }, (_, index) => {
+  return globalThis.Array.from({ length: Math.ceil(lines.length / 200) }, (_, index) => {
     const startLine = index * 200 + 1;
     const text = lines.slice(index * 200, index * 200 + 200).join("\n");
 

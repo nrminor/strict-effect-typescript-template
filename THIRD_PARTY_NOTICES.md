@@ -2,24 +2,22 @@
 
 ## Effect Traits
 
-The following files were adopted from [devinjameson/effect-traits at `1efd21ef3d395b47f32d71ca2d8475095edad237`](https://github.com/devinjameson/effect-traits/tree/1efd21ef3d395b47f32d71ca2d8475095edad237). That revision's README invites consuming projects to copy and commit selected files; the revision does not contain a license file. These files are attributed to their upstream authors and are not covered by this repository's MIT license. They retain the upstream text except for a YAML block-scalar repair in `read-time-and-randomness-through-effect.md`.
+The [Effect Traits README](https://github.com/devinjameson/effect-traits/tree/21dd059ded3891923eb730cb8badb699647a804e) invites consuming projects to copy and commit selected files. Neither revision below includes a license file. The upstream material belongs to its authors and is not covered by this repository's MIT license.
+
+The following files retain the text from [revision `1efd21ef3d395b47f32d71ca2d8475095edad237`](https://github.com/devinjameson/effect-traits/tree/1efd21ef3d395b47f32d71ca2d8475095edad237), except for a YAML block-scalar repair in `read-time-and-randomness-through-effect.md`.
 
 - `.agents/traits/avoid-nested-ternaries.md`
 - `.agents/traits/compose-views-by-visible-role.md`
 - `.agents/traits/constrain-match-results-once.md`
 - `.agents/traits/derive-tagged-constructors.md`
-- `.agents/traits/dispatch-unions-exhaustively.md`
 - `.agents/traits/explain-surprises-not-statements.md`
 - `.agents/traits/keep-effect-import-names.md`
 - `.agents/traits/keep-predicates-pure.md`
-- `.agents/traits/model-exclusive-phases-as-variants.md`
 - `.agents/traits/name-derived-model-values-next.md`
 - `.agents/traits/name-domain-decisions.md`
 - `.agents/traits/name-option-bindings-maybe.md`
 - `.agents/traits/name-parameters-with-an-object.md`
 - `.agents/traits/name-ui-messages-as-facts.md`
-- `.agents/traits/pipe-the-value-being-transformed.md`
-- `.agents/traits/prefer-direct-types.md`
 - `.agents/traits/prefer-effect-array-helpers.md`
 - `.agents/traits/prefer-union-variant-guards.md`
 - `.agents/traits/qualify-variant-constructors.md`
@@ -29,6 +27,24 @@ The following files were adopted from [devinjameson/effect-traits at `1efd21ef3d
 - `.agents/traits/separate-top-level-definitions.md`
 - `.agents/traits/space-control-flow-by-phase.md`
 - `.agents/traits/tag-each-failure-reason.md`
+
+The following files are unchanged from [revision `21dd059ded3891923eb730cb8badb699647a804e`](https://github.com/devinjameson/effect-traits/tree/21dd059ded3891923eb730cb8badb699647a804e):
+
+- `.agents/traits/declare-each-list-once.md`
+- `.agents/traits/dispatch-unions-exhaustively.md`
+- `.agents/traits/give-each-job-its-own-module.md`
+- `.agents/traits/give-each-step-one-job.md`
+- `.agents/traits/model-exclusive-phases-as-variants.md`
+- `.agents/traits/name-composed-definitions.md`
+- `.agents/traits/name-options-by-purpose.md`
+- `.agents/traits/prefer-direct-types.md`
+- `.agents/traits/write-literal-values-in-pascal-case.md`
+
+The template also adapts the following rules from that revision:
+
+- `.agents/traits/pipe-the-value-being-transformed.md` combines the earlier rule with `choose-pipes-by-step-count`.
+- `.agents/traits/prefer-effect-owned-test-fixtures.md` incorporates `fake-effect-boundary-services`.
+- `.agents/traits/sequence-effects-with-gen.md`, `.agents/traits/test-effects-with-effect-vitest.md`, and `.agents/traits/use-named-combinators.md` use the template's terminology, pinned APIs and collection conventions.
 
 ## Anti-slop
 

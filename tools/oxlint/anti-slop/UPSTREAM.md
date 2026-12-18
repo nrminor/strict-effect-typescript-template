@@ -8,4 +8,6 @@ The TypeScript files use the repository's formatter. The local `index.ts` regist
 
 `require-named-adapter-constructor` and its tests are local. Unlike upstream's `require-service-make-layer`, it checks the constructor expression at `Layer.effect`, not the service class. It requires a named reference or factory call; it does not trace ownership across files.
 
+`no-switch` and `keep-effect-import-names` are local implementations of checks described by [Effect Traits at `21dd059d`](https://github.com/devinjameson/effect-traits/tree/21dd059ded3891923eb730cb8badb699647a804e/oxlint). The import rule checks aliases of Effect modules that overlap the template's ES and DOM globals. It does not resolve native references. The local `max-ternary-depth` diagnostic recommends Match rather than switch.
+
 The vendored `padding-line-between-statements.ts` binds a selector and its new set before registering them, preserving upstream evaluation order while satisfying the local call-input rule.
