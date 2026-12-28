@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Run offline checks, then review changed files with Traits"
+#MISE description="Verify TypeScript and shell tasks without model credentials"
 set -euo pipefail
 
-mise run check:offline
-exec mise run review:traits -- "$@"
+exec mise run check:offline

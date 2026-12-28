@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, realpathSync } from "node:fs";
 import { isAbsolute, matchesGlob, relative, resolve, sep } from "node:path";
-import { Data, Effect } from "effect";
+import { Array, Data, Effect } from "effect";
 import { Trait } from "traits";
 import { Source, SourceLocation } from "traits/Source";
 import * as TraitEvaluation from "traits/TraitEvaluation";
@@ -37,7 +37,7 @@ export const parseArgs = (args: ReadonlyArray<string>): Target | "help" => {
   )
     return { base: args[1], commit: args[3] };
   throw new ReviewInputError({
-    message: "Usage: review:traits [--base <ref> [--commit <sha>] | --help]",
+    message: "Usage: review:traits [--dry-run] [--base <ref> [--commit <sha>] | --help]",
   });
 };
 
@@ -208,7 +208,10 @@ const sourceOnlyTraits = new Set([
   "share-caches-across-calls",
 ]);
 
-export const selectTraits = (file: ReviewFile, traits: ReadonlyArray<Trait.Trait>) => {
+export const selectTraits = (
+  file: ReviewFile,
+  traits: ReadonlyArray<Trait.Trait>,
+): Effect.Effect<ReadonlyArray<Trait.Trait>, ReviewInputError> => {
   const ignored = traitIgnores(file.source);
   const rejected = traits.find((trait) => ignored.has(trait.name));
 
@@ -222,29 +225,53 @@ export const selectTraits = (file: ReviewFile, traits: ReadonlyArray<Trait.Trait
 
   const isTest = /(?:^|\/)test\/|[.](?:test|spec)[.]/.test(file.path);
 
-  return Effect.succeed(
-    traits.filter((trait) => {
-      if (sourceOnlyTraits.has(trait.name)) return !isTest;
+  const active = Array.filter(traits, (trait) => {
+    if (sourceOnlyTraits.has(trait.name)) return !isTest;
 
-      if (trait.name === "test-observable-behavior") return isTest;
+    if (trait.name === "test-observable-behavior") return isTest;
 
-      return true;
-    }),
-  );
+    return true;
+  });
+
+  if (Array.isReadonlyArrayEmpty(active)) {
+    const error = new ReviewInputError({ message: `No applicable traits for ${file.path}.` });
+
+    return Effect.fail(error);
+  }
+
+  return Effect.succeed(active);
 };
 
-export const reviewFile = (file: ReviewFile, traits: ReadonlyArray<Trait.Trait>) =>
+export const planReview = (files: ReadonlyArray<ReviewFile>, traits: ReadonlyArray<Trait.Trait>) =>
   Effect.gen(function* () {
-    const active = yield* selectTraits(file, traits);
+    const bytes = files.reduce((sum, file) => sum + Buffer.byteLength(file.source), 0);
 
-    const results = yield* Effect.forEach(
-      chunks(file),
-      (source) => TraitEvaluation.evaluateAll(active, source),
-      { concurrency: "unbounded" },
+    if (files.length > 50 || bytes > 512 * 1024)
+      return yield* new ReviewInputError({
+        message: "Review exceeds 50 files or 512 KiB of source.",
+      });
+
+    const entries = yield* Effect.forEach(files, (file) =>
+      Effect.gen(function* () {
+        const active = yield* selectTraits(file, traits);
+        const parts = chunks(file);
+
+        return { path: file.path, active, parts, assessments: parts.length * active.length };
+      }),
     );
 
-    return results.flat();
+    const assessments = entries.reduce((sum, entry) => sum + entry.assessments, 0);
+
+    if (assessments > 2000)
+      return yield* new ReviewInputError({ message: "Review exceeds 2,000 assessments." });
+
+    return { entries, assessments, bytes };
   });
+
+export const reviewFile = (parts: ReadonlyArray<Source>, active: ReadonlyArray<Trait.Trait>) =>
+  Effect.forEach(parts, (source) => TraitEvaluation.evaluateAll(active, source), {
+    concurrency: "unbounded",
+  }).pipe(Effect.map(Array.flatten));
 
 export const formatFinding = (evaluation: TraitEvaluation.TraitEvaluation) => {
   const location = evaluation.source.location;

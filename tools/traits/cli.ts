@@ -13,16 +13,19 @@ import {
   parseArgs,
   reviewFile,
   repositoryRoot,
+  planReview,
 } from "./review.ts";
 
 const program = Effect.gen(function* () {
+  const dryRun = process.argv[2] === "--dry-run";
+
   const args = yield* Effect.try({
-    try: () => parseArgs(process.argv.slice(2)),
+    try: () => parseArgs(process.argv.slice(dryRun ? 3 : 2)),
     catch: (cause) => new ReviewInputError({ message: "Invalid arguments", cause }),
   });
 
   if (args === "help") {
-    yield* Console.log("Usage: review:traits [--base <ref> [--commit <sha>] | --help]");
+    yield* Console.log("Usage: review:traits [--dry-run] [--base <ref> [--commit <sha>] | --help]");
 
     return 0;
   }
@@ -32,11 +35,31 @@ const program = Effect.gen(function* () {
   const files = yield* changedFiles(args, settings.excludes, settings.excludeGitignored, root);
   const traits = yield* loadTraits(root);
 
-  if (files.length === 0 || traits.length === 0) {
-    yield* Console.log("No files or traits selected; no assessment performed.");
+  if (files.length === 0) {
+    yield* Console.log("No files selected; no assessment performed.");
 
     return 0;
   }
+
+  const plan = yield* planReview(files, traits);
+
+  if (dryRun) {
+    yield* Effect.forEach(
+      plan.entries,
+      ({ path, parts, assessments }) =>
+        Console.log(
+          `${path.replaceAll(/[\r\n\t]/g, " ")}: ${parts.length} chunks, ${assessments} assessments`,
+        ),
+      { discard: true },
+    );
+    yield* Console.log(
+      `Preview only: ${files.length} files, ${plan.bytes} bytes, ${plan.assessments} assessments. Nothing sent.`,
+    );
+
+    return 0;
+  }
+
+  const reviews = plan.entries.map(({ parts, active }) => reviewFile(parts, active));
 
   const semaphore = yield* Semaphore.make(
     settings.decisionConcurrency === "unbounded"
@@ -58,9 +81,7 @@ const program = Effect.gen(function* () {
     asFileRead: fileSemaphore.withPermits(1),
   });
 
-  const reviewed = yield* Effect.forEach(files, (file) => reviewFile(file, traits), {
-    concurrency: "unbounded",
-  }).pipe(
+  const reviewed = yield* Effect.all(reviews, { concurrency: "unbounded" }).pipe(
     Effect.provideService(TraitsContext, context),
     Effect.provide(config.layerDecisionModel.pipe(Layer.provide(FetchHttpClient.layer))),
   );
@@ -68,9 +89,7 @@ const program = Effect.gen(function* () {
   const results = reviewed.flat();
 
   if (results.length === 0) {
-    yield* Console.log("No traits apply to the selected files; no assessment performed.");
-
-    return 0;
+    return yield* new ReviewInputError({ message: "Selected files produced no assessments." });
   }
 
   const findings = results.filter(TraitEvaluation.requiresReview);
