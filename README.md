@@ -10,21 +10,20 @@ With [mise](https://mise.jdx.dev/) installed, run:
 
 ```sh
 mise bootstrap --only repos,tools,task
-mise run check:offline
+mise run check
 ```
 
 Bootstrap installs pinned tools and dependencies and checks out read-only Effect and Effect Traits references. The offline check runs Oxlint, Effect and TypeScript diagnostics, Vitest, Knip, formatting checks, ShellCheck, and the build without model credentials. Use `mise run fmt` to format project files and Bash tasks. `src/program.ts` and its tests show a small Effect program with schema validation.
 
 ## Traits review
 
-`mise run check` runs offline verification first, then `mise run review:traits` sends selected changed source, tests, and `tools/traits/` TypeScript to Cloudflare Clef. Use `mise run check:offline` instead if you do not want to send code or incur model charges.
+`mise run check` (also `check:offline`) never calls a model. `mise run review:traits` sends whole selected TypeScript files from source, tests and `tools/traits/` to the configured provider (Cloudflare Clef by default) and can incur charges.
 
-Local review and Traits MCP share a single explicit Varlock proxy session. On macOS, set up the project’s Keychain entries once in a trusted checkout:
+Preview selected files and assessment counts without credentials using `mise run review:traits -- --dry-run`. For local review with Clef on macOS, store the decision credentials once in a trusted checkout:
 
 ```sh
 mise run review:credentials:account
 mise run review:credentials:token
-mise run traits:credentials:key
 ```
 
 Run `mise run traits:proxy` in that checkout (the default jj workspace if using jj), approve access, and leave it running. In each consuming checkout, including the first, replace `SESSION_ID` with the printed ID:
@@ -34,15 +33,25 @@ mise set --file mise.local.toml TRAITS_PROXY_SESSION=SESSION_ID
 mise run review:traits
 ```
 
-Use `mise run traits:connect` to connect OpenCode, or `mise run --raw --quiet traits:mcp` for another MCP client. Stop the proxy with Ctrl-C. Missing or stopped sessions fail rather than starting a new one. Update the untracked `mise.local.toml` and reconnect MCP after a restart.
+For MCP with generation, also store the reference OpenAI key with `mise run traits:credentials:key`. Start `mise run traits:proxy:full` instead of `traits:proxy` and set its session ID. Use `mise run traits:connect` to connect OpenCode, or `mise run --raw --quiet traits:mcp` for another MCP client. Stop the proxy with Ctrl-C. Missing or stopped sessions fail rather than starting a new one. Update the untracked `mise.local.toml` and reconnect MCP after a restart.
 
-The proxy permits authorization-header substitution only on the configured account’s Clef POST and OpenAI’s Responses POST. Both clients can use both billable routes. Only attach trusted checkouts; a session ID does not isolate processes running as the same user.
+The review-only proxy permits authorization-header substitution only on the configured account’s Clef POST. The full proxy also permits OpenAI’s Responses POST; both clients can use both billable routes in that session. Only attach trusted checkouts; a session ID does not isolate processes running as the same user.
 
-GitHub CI runs the offline checks without credentials. The separate **Traits review** workflow uses trusted base code to review pinned PR source. To enable model review in a generated repository, set the Actions variable `CLOUDFLARE_ACCOUNT_ID` and Actions secret `CLOUDFLARE_API_TOKEN`. These settings are not copied when using a template. Until they are configured, disable the Traits review workflow in GitHub Actions or expect its credential check to fail; offline CI still runs.
+### Change providers
 
-The Traits review gate requires zero unresolved findings. Fix violations and investigate inconclusive results. A maintainer may resolve a specific false positive in the PR review by recording the source revision, file and location, trait, evidence, and explicit approval. General approval of this policy does not resolve any finding. Changes relevant to the finding or trait invalidate that resolution and require review again.
+`traits.ts` configures two independent Effect layers. Replace `layerDecisionModel` to change evaluation (Clef by default), or `layerLanguageModel` to change generation (OpenAI by default). A chat client alone does not implement the structured decision interface. The adapter must return class probabilities, not just a label; see the injected test provider in `test/traits-review.test.ts`. Keep both layers in the Traits configuration; only the decision layer runs in review.
 
-The CLI and `traits-review` status still fail when any finding is reported, even if a maintainer resolves it; approval does not make the check green. If branch protection requires that status, a maintainer with an authorized GitHub bypass must use it for that PR after confirming every finding is resolved and the other required checks pass. If no bypass is available, the PR remains blocked. Operational errors are not findings and must be fixed and the review rerun; they cannot be resolved as false positives.
+For a new decision provider, update `tools/traits/.env.schema` and the adjacent `ci/.env.schema`, the Keychain tasks in `mise.toml` and the review step's credential names in `.github/workflows/traits-review.yml`. Restrict substitution to the exact provider route and authorization header. Generation uses only the root `.env.schema` and local Keychain task, never CI.
+
+### Pull requests
+
+Require **check**, not **traits-review**. Verification needs no model credentials. A live review can send whole changed files to the provider. Both preview and review reject plans over 50 files, 512 KiB of source or 2,000 trait assessments before inference. Split oversized changes rather than treating partial coverage as success.
+
+1. To opt in with Clef, set Actions variables `TRAITS_REVIEW_ENABLED=true` and `CLOUDFLARE_ACCOUNT_ID`, plus a dedicated `CLOUDFLARE_API_TOKEN` Actions secret. Templates do not copy these settings. Without opt-in the job skips; missing credentials after opt-in are an error.
+2. From **Actions → Traits review → Run workflow**, select `main` and enter an open PR number targeting `main`. Check the source before authorizing a fork review. The workflow prepares the reviewer and rules from the trusted base, reads pinned Git blobs without executing PR code and runs `mise run review:traits:ci` with a fresh proxy.
+3. For automatic review, first [check the Actions event policy](https://gh.io/securely-using-pull_request_target) (public repositories block this trigger by default), then uncomment `pull_request_target` and its filters in the workflow. Keep the trusted checkout and same-repository guard. Draft and fork PRs remain manual; newer automatic runs cancel superseded ones.
+
+The PR head receives a `traits-review` status. Exit 0 means no findings or no eligible files. Exit 1 means violations or inconclusive assessments: inspect the cited lines against the rule. Exit 2 or a setup failure means review was incomplete; fix the error and rerun. Findings are advisory, not proof of a defect.
 
 ## License
 
