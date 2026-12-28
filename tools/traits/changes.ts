@@ -80,7 +80,9 @@ export const repositoryRoot = (directory: string) =>
 const typescriptPath =
   /^(?:tools\/traits|(?:(?:apps|packages)\/[^/]+\/)?(?:src|test))\/.*\.[cm]?tsx?$/;
 
-const readSource = (path: string, root: string, commit?: string) =>
+type Snapshot = { readonly root: string; readonly commit: string | undefined };
+
+const readSource = (path: string, { root, commit }: Snapshot) =>
   Effect.gen(function* () {
     const failed = (cause: unknown) => new SourceReadFailed({ path, cause });
 
@@ -118,12 +120,16 @@ const readSource = (path: string, root: string, commit?: string) =>
     }
   });
 
+type Selection = {
+  readonly directory: string;
+  readonly excludes: ReadonlyArray<string>;
+  readonly excludeGitignored: boolean;
+};
+
 /** Read eligible changed files. Pinned reviews never read source from the working tree. */
 export const changedFiles = (
   input: Target,
-  excludes: ReadonlyArray<string>,
-  excludeGitignored: boolean,
-  directory: string,
+  { directory, excludes, excludeGitignored }: Selection,
 ) =>
   Effect.gen(function* () {
     const root = yield* Effect.try({
@@ -175,5 +181,7 @@ export const changedFiles = (
 
     const ordered = Array.sort(selected, Order.String);
 
-    return yield* Effect.forEach(ordered, (path) => readSource(path, root, input.commit));
+    const snapshot = { root, commit: input.commit };
+
+    return yield* Effect.forEach(ordered, (path) => readSource(path, snapshot));
   });

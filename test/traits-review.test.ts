@@ -208,7 +208,9 @@ it.effect("selects untracked working files and reads pinned files from their com
     yield* fs.writeFileString(path.join(root, ".gitignore"), "src/ignored.ts\n");
     yield* fs.writeFileString(path.join(root, "src", "ignored.ts"), "ignored");
 
-    const pinned = yield* Changes.changedFiles({ base, commit }, [], true, root);
+    const selection = { directory: root, excludes: [], excludeGitignored: true };
+
+    const pinned = yield* Changes.changedFiles({ base, commit }, selection);
     expect(pinned).toEqual([
       { path: workspace, source: "pinned" },
       { path: "src/example.ts", source: "pinned" },
@@ -217,9 +219,7 @@ it.effect("selects untracked working files and reads pinned files from their com
 
     const working = yield* Changes.changedFiles(
       { base },
-      ["src/new.ts", "tools/traits/*.ts"],
-      true,
-      root,
+      { ...selection, excludes: ["src/new.ts", "tools/traits/*.ts"] },
     );
 
     expect(working).toEqual([
@@ -227,7 +227,7 @@ it.effect("selects untracked working files and reads pinned files from their com
       { path: "src/example.ts", source: "working" },
     ]);
 
-    const all = yield* Changes.changedFiles({ base }, [], true, root);
+    const all = yield* Changes.changedFiles({ base }, selection);
     expect(all).toEqual([
       { path: workspace, source: "pinned" },
       { path: "src/example.ts", source: "working" },
@@ -236,13 +236,17 @@ it.effect("selects untracked working files and reads pinned files from their com
       { path: reviewer, source: "working" },
     ]);
 
-    const includingIgnored = yield* Changes.changedFiles({ base }, [], false, root);
+    const includingIgnored = yield* Changes.changedFiles(
+      { base },
+      { ...selection, excludeGitignored: false },
+    );
+
     expect(includingIgnored.map((file) => file.path)).toContain("src/ignored.ts");
 
     const outside = yield* fs.makeTempFileScoped({ prefix: "traits-outside-" });
     yield* fs.symlink(outside, path.join(root, "src", "escape.ts"));
 
-    const escaped = yield* Changes.changedFiles({ base }, [], true, root).pipe(Effect.exit);
+    const escaped = yield* Changes.changedFiles({ base }, selection).pipe(Effect.exit);
     expect(Exit.isFailure(escaped)).toBe(true);
 
     yield* git("add", "src/escape.ts");
@@ -251,9 +255,7 @@ it.effect("selects untracked working files and reads pinned files from their com
 
     const pinnedSymlink = yield* Changes.changedFiles(
       { base, commit: symlinkCommit },
-      [],
-      true,
-      root,
+      selection,
     ).pipe(Effect.exit);
 
     expect(Exit.isFailure(pinnedSymlink)).toBe(true);
